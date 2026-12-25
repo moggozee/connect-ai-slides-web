@@ -378,7 +378,7 @@ async function main() {
     const story = talkToStory(talk, {look, design: has('--classic') ? 'classic' : has('--pro') ? 'pro' : 'visual', kinds: new Set(okMetas.map((m) => m.kind)), leads: new Map(okMetas.map((m) => [m.kind, m.lead]))});
     const dir = path.resolve(outOpt || src.replace(/\.[^.]+$/, '') + '-deck');
     fs.mkdirSync(path.join(dir, 'media'), {recursive: true});
-    const missing = bringMedia(story, path.dirname(src), dir);
+    const missing = bringMedia(story, path.dirname(src), dir, (name, kept) => say(`media/${name} was different from the picture next to ${path.basename(src)}: the old one is kept as ${rel(kept)}`));
     if (missing.length) throw new Error(`These pictures are not there: ${missing.join(', ')} (paths are read from the folder of ${file}).`);
     const storyFile = path.join(dir, 'story.json'), text = JSON.stringify(story, null, 2) + '\n';
     if (fs.existsSync(storyFile) && fs.readFileSync(storyFile, 'utf8') !== text) {

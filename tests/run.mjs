@@ -547,6 +547,17 @@ await test('a story you changed by hand is never lost: ppt keeps a copy, demo le
   const m = path.join(w, 'd', 'media', 'person.mp4'); fs.writeFileSync(m, 'my own clip'); cli('demo', 'd', '--no-check');
   assert.equal(fs.readFileSync(m, 'utf8'), 'my own clip', 'and your own clip in media/');
 });
+await test('a picture you changed in the deck folder is never lost: ppt, run again, keeps it and says where', () => {
+  const w = tmp('keep-picture'), env = {...process.env, CONNECT_AI_CHROME: '', PUPPETEER_EXECUTABLE_PATH: ''};
+  const ppt = () => { const r = spawnSync(process.execPath, [path.join(KIT, 'bin', 'cli.mjs'), 'ppt', 'talk.md', '--deck-only', '--quiet'], {cwd: w, encoding: 'utf8', env}); assert.equal(r.status, 0, r.stderr); return r.stdout; };
+  const media = path.join(w, 'talk-deck', 'media'), svg = (c) => `<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"><rect width="8" height="8" fill="${c}"/></svg>`;
+  fs.writeFileSync(path.join(w, 'photo.svg'), svg('#111')); fs.writeFileSync(path.join(w, 'talk.md'), '# My talk\n## One\nFirst words here.\n![me](photo.svg)\n');
+  ppt(); ppt(); assert.deepEqual(fs.readdirSync(media), ['photo.svg'], 'no copy when nothing was changed');
+  fs.writeFileSync(path.join(media, 'photo.svg'), svg('#222'));      // the same size, another picture
+  const said = ppt(); assert.deepEqual(fs.readdirSync(media).sort(), ['photo.before-1.svg', 'photo.svg']);
+  assert.equal(fs.readFileSync(path.join(media, 'photo.before-1.svg'), 'utf8'), svg('#222'), 'your picture is still there'); assert.ok(said.includes('photo.before-1.svg'), said);
+  assert.equal(fs.readFileSync(path.join(media, 'photo.svg'), 'utf8'), svg('#111')); ppt(); assert.equal(fs.readdirSync(media).length, 2);
+});
 
 console.log('B. in Chrome');
 const chrome = findChrome();
