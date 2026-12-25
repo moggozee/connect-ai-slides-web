@@ -536,6 +536,8 @@ await test('a story you changed by hand is never lost: ppt keeps a copy, demo le
   const d = path.join(w, 'd', 'story.json'), changed = fs.readFileSync(d, 'utf8').replace(/"title": "[^"]*"/, '"title": "MY OWN TITLE"');
   fs.writeFileSync(d, changed); cli('demo', 'd', '--no-check');
   assert.equal(fs.readFileSync(d, 'utf8'), changed, 'demo, run again, keeps the changed story');
+  const m = path.join(w, 'd', 'media', 'person.mp4'); fs.writeFileSync(m, 'my own clip'); cli('demo', 'd', '--no-check');
+  assert.equal(fs.readFileSync(m, 'utf8'), 'my own clip', 'and your own clip in media/');
 });
 
 console.log('B. in Chrome');

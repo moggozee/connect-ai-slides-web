@@ -176,7 +176,7 @@ async function main() {
     const dir = path.resolve(p);
     fs.mkdirSync(path.join(dir, 'media'), {recursive: true});
     if (!fs.existsSync(path.join(dir, 'story.json'))) fs.copyFileSync(path.join(KIT, 'examples', 'sample', 'story.json'), path.join(dir, 'story.json'));      // run again: your changes stay
-    for (const f of fs.readdirSync(path.join(KIT, 'examples', 'media'))) fs.copyFileSync(path.join(KIT, 'examples', 'media', f), path.join(dir, 'media', f));
+    for (const f of fs.readdirSync(path.join(KIT, 'examples', 'media'))) if (!fs.existsSync(path.join(dir, 'media', f))) fs.copyFileSync(path.join(KIT, 'examples', 'media', f), path.join(dir, 'media', f));
     say(`Sample project: ${rel(dir)} (story.json + media/). The person in it is a drawn stand-in.`);
     const {build} = await import('../lib/build.mjs');
     const b = await build(dir);
