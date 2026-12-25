@@ -760,6 +760,17 @@ else {
       return `${Math.round(w.bytes / 1024)} KB in ${w.files} files`;
     });
 
+    await test('a computer without ffmpeg: the small one inside Remotion records a card and a talk', async () => {
+      if (process.platform === 'win32' || !pkgDir('@remotion/renderer') || ['/usr/bin', '/bin'].some((d) => fs.existsSync(d + '/ffmpeg'))) return 'not on this computer';
+      const w = tmp('noff'), env = {...process.env, PATH: '/usr/bin:/bin', CONNECT_AI_FFMPEG: ''};
+      const cli = (...a) => { const r = spawnSync(process.execPath, [path.join(KIT, 'bin', 'cli.mjs'), ...a, '--quiet'], {cwd: w, encoding: 'utf8', env}); assert.equal(r.status, 0, r.stderr.slice(-400)); return r.stdout; };
+      cli('make', 'card/milestone', 'card'); cli('shot', 'card', '--fps', '10');
+      assert.ok(fs.readdirSync(path.join(w, 'card', 'out')).some((f) => f.endsWith('.mp4')));
+      fs.writeFileSync(path.join(w, 'talk.md'), '# My talk\n## One\nFirst words here.\n');
+      cli('ppt', 'talk.md');
+      assert.ok((await inspectPptx(path.join(w, 'talk-deck', 'out', 'deck.pptx'))).totals.videos >= 1, 'the motion is in the PowerPoint file');
+      cli('record', 'talk-deck', '--sheet-only', '--deck');
+    });
     if (!findFfmpeg()) skip('record', 'no ffmpeg on this computer');
     else await test('record: one second of the deck and of the phone as mp4, frame by frame', async () => {
       const {recordFrame} = await import('../lib/record.mjs');
