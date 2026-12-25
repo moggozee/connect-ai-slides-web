@@ -504,6 +504,25 @@ await test('the command line answers in sentences', () => {
   assert.ok(/CONNECT|██/.test(run('help').stdout) && !/██/.test(run('--version').stdout), 'banner on help, not on --version');
 });
 
+await test('a story you changed by hand is never lost: ppt keeps a copy, demo leaves it alone', () => {
+  const w = tmp('keep'), env = {...process.env, CONNECT_AI_CHROME: '', PUPPETEER_EXECUTABLE_PATH: ''};
+  const cli = (...a) => { const r = spawnSync(process.execPath, [path.join(KIT, 'bin', 'cli.mjs'), ...a, '--quiet'], {cwd: w, encoding: 'utf8', env}); assert.equal(r.status, 0, r.stderr); return r.stdout; };
+  fs.writeFileSync(path.join(w, 'talk.md'), '# My talk\n## One\nFirst words here.\n## Two\nSecond words here.\n');
+  cli('ppt', 'talk.md', '--deck-only');
+  const f = path.join(w, 'talk-deck', 'story.json');
+  const mine = fs.readFileSync(f, 'utf8').replace('First words here.', 'WORDS I CHANGED');
+  assert.ok(/WORDS I CHANGED/.test(mine)); fs.writeFileSync(f, mine);
+  const said = cli('ppt', 'talk.md', '--deck-only');
+  const kept = fs.readdirSync(path.join(w, 'talk-deck')).filter((x) => /^story\..*json$/.test(x) && x !== 'story.json' && fs.readFileSync(path.join(w, 'talk-deck', x), 'utf8') === mine);
+  assert.equal(kept.length, 1, 'the changed story is still in the folder'); assert.ok(said.includes(kept[0]), 'and the person is told where');
+  cli('ppt', 'talk.md', '--deck-only');
+  assert.equal(fs.readdirSync(path.join(w, 'talk-deck')).filter((x) => /^story\./.test(x)).length, 2, 'no copy when nothing was changed');
+  cli('demo', 'd', '--no-check');
+  const d = path.join(w, 'd', 'story.json'), changed = fs.readFileSync(d, 'utf8').replace(/"title": "[^"]*"/, '"title": "MY OWN TITLE"');
+  fs.writeFileSync(d, changed); cli('demo', 'd', '--no-check');
+  assert.equal(fs.readFileSync(d, 'utf8'), changed, 'demo, run again, keeps the changed story');
+});
+
 console.log('B. in Chrome');
 const chrome = findChrome();
 if (!chrome) for (const n of ['sample passes its own check', 'broken stories are caught', 'every catalog block in three frames', 'seek is exact', 'export', 'record']) skip(n, 'no Chrome on this computer');

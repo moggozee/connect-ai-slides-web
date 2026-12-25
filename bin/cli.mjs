@@ -176,7 +176,7 @@ async function main() {
     const p = argv.find((a) => !a.startsWith('-')) || NAME + '-demo';
     const dir = path.resolve(p);
     fs.mkdirSync(path.join(dir, 'media'), {recursive: true});
-    fs.copyFileSync(path.join(KIT, 'examples', 'sample', 'story.json'), path.join(dir, 'story.json'));
+    if (!fs.existsSync(path.join(dir, 'story.json'))) fs.copyFileSync(path.join(KIT, 'examples', 'sample', 'story.json'), path.join(dir, 'story.json'));      // run again: your changes stay
     for (const f of fs.readdirSync(path.join(KIT, 'examples', 'media'))) fs.copyFileSync(path.join(KIT, 'examples', 'media', f), path.join(dir, 'media', f));
     say(`Sample project: ${rel(dir)} (story.json + media/). The person in it is a drawn stand-in.`);
     const {build} = await import('../lib/build.mjs');
@@ -381,7 +381,14 @@ async function main() {
     fs.mkdirSync(path.join(dir, 'media'), {recursive: true});
     const missing = bringMedia(story, path.dirname(src), dir);
     if (missing.length) throw new Error(`These pictures are not there: ${missing.join(', ')} (paths are read from the folder of ${file}).`);
-    fs.writeFileSync(path.join(dir, 'story.json'), JSON.stringify(story, null, 2) + '\n');
+    const storyFile = path.join(dir, 'story.json'), text = JSON.stringify(story, null, 2) + '\n';
+    if (fs.existsSync(storyFile) && fs.readFileSync(storyFile, 'utf8') !== text) {
+      // the .md is written over story.json: what was there (maybe changed by hand) is kept next to it
+      let n = 1; while (fs.existsSync(path.join(dir, `story.before-${n}.json`))) n++;
+      fs.copyFileSync(storyFile, path.join(dir, `story.before-${n}.json`));
+      say(`story.json was different: the old one is kept as ${rel(path.join(dir, `story.before-${n}.json`))}`);
+    }
+    fs.writeFileSync(storyFile, text);
     say(`${story.scenes.length} slides from ${rel(src)}:`);
     story.scenes.forEach((s, i) => say(`  ${String(i + 1).padStart(2)}  ${s.kind.padEnd(22)} ${String(s.title || s.word || s.text || s.value || (s.lines || [])[0] || s.caption || '').slice(0, 50)}`));
     const {build} = await import('../lib/build.mjs');
@@ -397,7 +404,7 @@ async function main() {
     if (r.pdf) say(`  pdf     ${rel(r.pdf)}`);
     say(`  deck    ${rel(b.deck.index)}   (the same deck in a browser, with every motion)`);
     for (const n of r.notes) say('  ' + n);
-    say(`Change a slide: edit ${rel(path.join(dir, 'story.json'))} (or the .md) and run this again.`);
+    say(`Change a slide: edit ${rel(src)} and run this again, or edit ${rel(storyFile)} and run ${RUN} export ${rel(dir)} --pptx`);
     if (open) openFile(r.pptx);
     return;
   }
