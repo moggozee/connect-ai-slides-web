@@ -96,7 +96,7 @@ async function importToMd(file, {out = null, pictures = true, hidden = false, fo
   return md;
 }
 
-function openFile(p) { const c = process.platform === 'darwin' ? ['open', [p]] : process.platform === 'win32' ? ['explorer.exe', [p]] : ['xdg-open', [p]]; try { spawn(c[0], c[1], {stdio: 'ignore', detached: true, shell: false, windowsHide: true}).unref(); } catch {} }
+function openFile(p) { const c = process.platform === 'darwin' ? ['open', [p]] : process.platform === 'win32' ? ['explorer.exe', [p]] : ['xdg-open', [p]]; try { spawn(c[0], c[1], {stdio: 'ignore', detached: true, shell: false, windowsHide: true}).on('error', () => {}).unref(); } catch {} }
 
 function printBuilt(b) {
   if (b.deck) say(`  deck     ${rel(b.deck.index)}   (${b.deck.scenes} slides; open it by double click)`);
