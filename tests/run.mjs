@@ -222,6 +222,7 @@ await test('install-skill: a versioned runtime copy with the lock file, npm star
   const rt = path.join(home, '.connect-ai', NAME, ver);
   assert.equal(l[0].label, 'Cursor'); assert.ok(l[0].done);
   assert.ok(fs.existsSync(path.join(rt, 'bin', 'cli.mjs')) && fs.existsSync(path.join(rt, 'npm-shrinkwrap.json')), 'runtime copy with its lock');
+  assert.ok(fs.existsSync(path.join(rt, 'package-lock.json')), 'npm 12 does not read npm-shrinkwrap.json: the lock is there under the name it reads');
   assert.deepEqual(calls[0].args.slice(0, 2), ['ci', '--omit=dev']);
   const md = fs.readFileSync(path.join(home, '.cursor', 'skills', NAME, 'SKILL.md'), 'utf8');
   assert.ok(md.includes(JSON.stringify(path.join(rt, 'bin', 'cli.mjs'))), 'the skill names the runtime');
