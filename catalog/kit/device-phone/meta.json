@@ -18,6 +18,6 @@
     "poster": "still shown before the video loads",
     "alt": "what the screen shows"
   },
-  "example": {"src": "media/phone-shot.svg", "kicker": "One block, three frames", "title": "The demo website on a phone", "text": "The same story.json, laid out again for a 390 px screen.", "note": "npx github:wonseokjung/connect-ai-slides-web demo", "tilt": 4, "alt": "A stand-in for a website on a phone"},
+  "example": {"src": "media/phone-shot.svg", "kicker": "One block, three frames", "title": "The demo website on a phone", "text": "The same story.json, laid out again for a 390 px screen.", "note": "npx --allow-git=root github:wonseokjung/connect-ai-slides-web demo", "tilt": 4, "alt": "A stand-in for a website on a phone"},
   "dur": 2.5
 }

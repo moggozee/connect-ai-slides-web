@@ -12,10 +12,10 @@
 [![제가 2017년에 만든 PPT를 넣었더니, 같은 말로 움직이는 발표자료가 나왔어요](docs/showcase/v04/hero.webp)](docs/showcase/v04/hero.mp4)
 
 ```bash
-npx github:wonseokjung/connect-ai-slides-web install
+npx --allow-git=root github:wonseokjung/connect-ai-slides-web install
 ```
 
-GitHub에서 바로 내려받는 명령이라 [Git](https://git-scm.com)이 깔려 있어야 해요. npm 12에서 `EALLOWGIT` 오류가 나오면 이 한 번만 허용해 주세요: `npx --allow-git=root github:wonseokjung/connect-ai-slides-web install`
+GitHub에서 바로 내려받는 명령이라 [Git](https://git-scm.com)이 깔려 있어야 해요.
 
 설치는 이렇게 해요. 에이전트(Claude Code, Codex, Antigravity, Cursor) 채팅창에 위 한 줄을 붙여 넣고 설치해 달라고 하세요. 다 되면 새 채팅을 여시고 이렇게 말해 보세요. "내 가게 소개 발표자료 만들어 줘." 예전 PPT가 있으시면 "이 PPT 움직이게 다시 만들어 줘" 하시면 돼요.
 
@@ -111,7 +111,7 @@ GitHub에서 바로 내려받는 명령이라 [Git](https://git-scm.com)이 깔�
 <!-- team:start -->
 ## CONNECT AI LAB의 AI 에이전트 팀 (14) · ELDO 브라우저
 
-AI 에이전트를 오픈소스로 하나씩 만들고 있어요. 필요한 에이전트부터 데려가 쓰거나, [ELDO 브라우저](https://eldobrowser.com)와 [`wonseokjung/eldo`](https://github.com/wonseokjung/eldo)로 14종 전체를 한 번에 설치할 수 있어요 (`npx github:wonseokjung/eldo`).
+AI 에이전트를 오픈소스로 하나씩 만들고 있어요. 필요한 에이전트부터 데려가 쓰거나, [ELDO 브라우저](https://eldobrowser.com)와 [`wonseokjung/eldo`](https://github.com/wonseokjung/eldo)로 14종 전체를 한 번에 설치할 수 있어요 (`npx --allow-git=root github:wonseokjung/eldo`).
 
 <table>
 <tr><td width="34%" valign="top"><b>ELDO 브라우저 · 통합 허브</b><br><a href="https://eldobrowser.com"><code>eldobrowser.com</code></a> · <a href="https://github.com/wonseokjung/eldo"><code>eldo</code></a></td><td valign="top">AI 에이전트가 일하는 무료 브라우저(macOS 공증 · Windows). 로그인은 한 번, 실행은 AI 에이전트가 맡고 결제와 인증은 대표님께 넘겨요.</td></tr>
@@ -134,7 +134,7 @@ AI 에이전트를 오픈소스로 하나씩 만들고 있어요. 필요한 에�
 
 ---
 
-에이전트 없이 먼저 보고 싶으시면 `npx github:wonseokjung/connect-ai-slides-web ppt` 해 보세요. 견본 원고 my-talk.md가 하나 생겨요. 그다음 `npx github:wonseokjung/connect-ai-slides-web ppt my-talk.md` 로 돌리면 파워포인트 파일까지 나와요. 명령이랑 옵션, 안 되는 것까지 [docs/guide.ko.md](docs/guide.ko.md)에 정리해 뒀어요.
+에이전트 없이 먼저 보고 싶으시면 `npx --allow-git=root github:wonseokjung/connect-ai-slides-web ppt` 해 보세요. 견본 원고 my-talk.md가 하나 생겨요. 그다음 `npx --allow-git=root github:wonseokjung/connect-ai-slides-web ppt my-talk.md` 로 돌리면 파워포인트 파일까지 나와요. 명령이랑 옵션, 안 되는 것까지 [docs/guide.ko.md](docs/guide.ko.md)에 정리해 뒀어요.
 
 라이선스는 MIT예요. 다만 GSAP는 GreenSock의 [무료 표준 라이선스](https://gsap.com/standard-license)고, Remotion은 개인, 직원 3명 이하 회사, 비영리는 무료지만 그보다 큰 회사는 따로 라이선스가 필요해요. 같이 쓰는 라이브러리는 [NOTICE.md](NOTICE.md)에 적어 뒀어요.
 

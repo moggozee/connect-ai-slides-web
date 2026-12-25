@@ -12,10 +12,10 @@
 [![I gave it a deck I made in 2017, and the same words came back as a deck that moves](docs/showcase/v04/hero.webp)](docs/showcase/v04/hero.mp4)
 
 ```bash
-npx github:wonseokjung/connect-ai-slides-web install
+npx --allow-git=root github:wonseokjung/connect-ai-slides-web install
 ```
 
-This line downloads from GitHub, so it needs [Git](https://git-scm.com). If npm 12 answers `EALLOWGIT`, allow this one download: `npx --allow-git=root github:wonseokjung/connect-ai-slides-web install`.
+This line downloads from GitHub, so it needs [Git](https://git-scm.com).
 
 Paste that line into your agent's chat (Claude Code, Codex, Antigravity, Cursor) and ask it to install it. Then open a new chat and say: "Make a deck about my shop." Got an old PPT? Say: "Remake this PPT so it moves."
 
@@ -111,7 +111,7 @@ I checked what's inside the files with `inspect` and looked at them in Quick Loo
 <!-- team:start -->
 ## CONNECT AI LAB's AI Agent Team (14) · ELDO Browser
 
-I build AI agents in the open, one by one. Grab the one you need, or browse and hire all 14 with [ELDO Browser](https://eldobrowser.com) and [`wonseokjung/eldo`](https://github.com/wonseokjung/eldo) (`npx github:wonseokjung/eldo`).
+I build AI agents in the open, one by one. Grab the one you need, or browse and hire all 14 with [ELDO Browser](https://eldobrowser.com) and [`wonseokjung/eldo`](https://github.com/wonseokjung/eldo) (`npx --allow-git=root github:wonseokjung/eldo`).
 
 <table>
 <tr><td width="34%" valign="top"><b>ELDO Browser · Open-Source Hub</b><br><a href="https://eldobrowser.com"><code>eldobrowser.com</code></a> · <a href="https://github.com/wonseokjung/eldo"><code>eldo</code></a></td><td valign="top">The free Browser for AI Agents (Apple Notarized macOS &amp; Windows). Sign in once; AI agents work in isolated gold spaces and hand off auth and payments to you.</td></tr>
@@ -134,7 +134,7 @@ I build AI agents in the open, one by one. Grab the one you need, or browse and 
 
 ---
 
-Want a quick look before you use an agent? Run `npx github:wonseokjung/connect-ai-slides-web ppt`. It writes a sample script, my-talk.md. Then run `npx github:wonseokjung/connect-ai-slides-web ppt my-talk.md` and you get the PowerPoint file. Every command and option, and what it does not do, is in [docs/guide.md](docs/guide.md).
+Want a quick look before you use an agent? Run `npx --allow-git=root github:wonseokjung/connect-ai-slides-web ppt`. It writes a sample script, my-talk.md. Then run `npx --allow-git=root github:wonseokjung/connect-ai-slides-web ppt my-talk.md` and you get the PowerPoint file. Every command and option, and what it does not do, is in [docs/guide.md](docs/guide.md).
 
 MIT license. GSAP is under GreenSock's [free standard license](https://gsap.com/standard-license), and Remotion is free for individuals, companies of up to 3 people and non-profits; larger companies need a Remotion company license. Everything this kit uses is listed in [NOTICE.md](NOTICE.md).
 

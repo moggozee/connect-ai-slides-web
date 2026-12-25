@@ -18,7 +18,7 @@ const LANES_KO = {deck: '발표', landing: '랜딩 페이지', 'product-page': '
 const V = {reuse: ['REUSE', 'licence lets us adapt the code, with credit'], idea: ['IDEA', 'credited; we build our own'], prompt: ['PROMPT', 'the author shared the prompt'], mixed: ['MIXED', 'some linked repos reuse, the rest idea']};
 const media = (id) => 'media/' + id.replace('/', '-');
 const has = (id, ext) => fs.existsSync(path.join(KIT, 'docs/motion', media(id) + ext));
-const RUN = 'npx github:wonseokjung/connect-ai-slides-web';
+const RUN = 'npx --allow-git=root github:wonseokjung/connect-ai-slides-web';
 const cards = recipes.map((r) => {
   const tall = r.size && r.size[1] > r.size[0];
   const vid = has(r.id, '.mp4') ? `<video src="${media(r.id)}.mp4" poster="${media(r.id)}.jpg" muted loop playsinline preload="none"></video>` : has(r.id, '.jpg') ? `<img src="${media(r.id)}.jpg" alt="${esc(r.title)}" loading="lazy">` : '<div class="nomedia"></div>';

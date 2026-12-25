@@ -501,8 +501,16 @@ await test('every npx command we print or publish names a place that has our cod
     }
   };
   look(KIT); assert.deepEqual(bad, []);
+  const bare = [];
+  const git = (d) => { for (const e of fs.readdirSync(d, {withFileTypes: true})) {
+    const f = path.join(d, e.name);
+    if (/^(\.|node_modules$|tests$|CHANGELOG)/.test(e.name)) continue;
+    if (e.isDirectory()) git(f);
+    else if (/\.(md|mjs|js|json|html)$/.test(e.name) && /npx(<\/i>|\.cmd)?( -y| --yes)? github:/.test(fs.readFileSync(f, 'utf8'))) bare.push(path.relative(KIT, f));
+  } };
+  git(KIT); assert.deepEqual(bare, [], 'npm 12 refuses a GitHub download without --allow-git=root');
   const h = spawnSync(process.execPath, [path.join(KIT, 'bin', 'cli.mjs'), 'help', '--quiet'], {encoding: 'utf8'}).stdout;
-  assert.ok(!/npx connect-ai/.test(h) && /npx github:wonseokjung\/connect-ai-slides-web ppt/.test(h));
+  assert.ok(!/npx connect-ai/.test(h) && /npx --allow-git=root github:wonseokjung\/connect-ai-slides-web ppt/.test(h));
 });
 
 await test('the command line answers in sentences', () => {

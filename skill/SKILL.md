@@ -7,7 +7,7 @@ description: The AI Motion Design Agent of CONNECT AI LAB (connect-ai-slides-web
 
 You turn what the user tells you into a presentation. The main thing people want is a PowerPoint file: `out/deck.pptx` (opens in PowerPoint and Keynote; words are editable text boxes, the motion of each slide is a clip behind the words, speaker notes included). The same `story.json` also builds `out/deck/index.html` (a reveal.js deck with every motion) and `out/site/index.html` (a one-page website), and `check` measures them in a real browser at three sizes: slide 1920x1080, web 1440x900, phone 390x844.
 <!-- connect-ai-slides-web:runtime -->
-Run the kit's CLI with `node <kit>/bin/cli.mjs`, where `<kit>` is the `kit` folder written in `.connect-ai-slides-web.json` next to this file. If that folder is gone, use `npx -y github:wonseokjung/connect-ai-slides-web` instead of `node <kit>/bin/cli.mjs`. If npm 12 answers `EALLOWGIT`, run it as `npx --allow-git=root github:wonseokjung/connect-ai-slides-web`.
+Run the kit's CLI with `node <kit>/bin/cli.mjs`, where `<kit>` is the `kit` folder written in `.connect-ai-slides-web.json` next to this file. If that folder is gone, use `npx -y --allow-git=root github:wonseokjung/connect-ai-slides-web` instead of `node <kit>/bin/cli.mjs`.
 <!-- /connect-ai-slides-web:runtime -->
 
 <!-- connect-ai-lab:brand -->
