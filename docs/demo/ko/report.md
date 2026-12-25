@@ -44,5 +44,5 @@
 ## What this check cannot see
 
 - The real room: projector brightness, screen size, the back row.
-- A real phone: open the site on yours (`npx connect-ai-slides-web serve <project>` prints an address for the same Wi-Fi).
+- A real phone: open the site on yours (`npx github:wonseokjung/connect-ai-slides-web serve <project>` prints an address for the same Wi-Fi).
 - Whether the words are true. Only you know that.

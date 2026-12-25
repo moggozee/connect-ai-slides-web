@@ -169,7 +169,7 @@
       "kicker": "One block, three frames",
       "title": "Your page on a phone",
       "text": "The same story.json, laid out again for a 390 px screen.",
-      "note": "npx connect-ai-slides-web check",
+      "note": "npx github:wonseokjung/connect-ai-slides-web check",
       "tilt": 4,
       "alt": "A stand-in for a website on a phone",
       "notes": "The phone layout is checked too: type size, sideways scroll, tap targets."
@@ -204,7 +204,7 @@
       "kind": "css/light-sweep",
       "kicker": "Your turn",
       "word": "Make yours",
-      "sub": "npx connect-ai-slides-web new my-talk",
+      "sub": "npx github:wonseokjung/connect-ai-slides-web new my-talk",
       "notes": "The new command writes a three-scene starter."
     }
   ]

@@ -104,7 +104,7 @@ The same block must look right in: a 1920×1080 slide (`data-stage="deck"`), a d
 
 ## Try it
 ```bash
-npx connect-ai-slides-web gallery --blocks ./my-blocks --only mine/my-block --out try     # your block from its example, in the three frames
+npx github:wonseokjung/connect-ai-slides-web gallery --blocks ./my-blocks --only mine/my-block --out try     # your block from its example, in the three frames
 ```
 It prints page errors and writes `try/out/sheet_deck.jpg`, `sheet_site.jpg`, `sheet_phone.jpg`. Look at all three. Then use the block in a story (`"blocks": ["./my-blocks"]`) and run `check`: it measures your block like any other.
 

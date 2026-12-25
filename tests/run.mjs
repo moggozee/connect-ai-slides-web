@@ -490,6 +490,21 @@ await test('one: one content.js becomes a reel, a character video, a landing pag
   assert.ok(h2.includes('a <\\/SCRIPT> b'), 'script text keeps its letters');
 });
 
+await test('every npx command we print or publish names a place that has our code (the plain npm name is not ours yet)', () => {
+  const bad = [];
+  const look = (p) => {
+    for (const e of fs.readdirSync(p, {withFileTypes: true})) {
+      const f = path.join(p, e.name);
+      if (/^(node_modules|\.git|work|out)$/.test(e.name)) continue;
+      if (e.isDirectory()) look(f);
+      else if (/\.(md|html|json|mjs)$/.test(e.name) && !/tools\.mjs$|run\.mjs$/.test(f)) for (const m of fs.readFileSync(f, 'utf8').matchAll(/npx (-y )?connect-ai-slides-web.{0,30}/g)) if (!/bin[\\/]cli\.mjs$/.test(f) || !/my-talk\.md/.test(m[0])) bad.push(path.relative(KIT, f) + ': ' + m[0]);
+    }
+  };
+  look(KIT); assert.deepEqual(bad, []);
+  const h = spawnSync(process.execPath, [path.join(KIT, 'bin', 'cli.mjs'), 'help', '--quiet'], {encoding: 'utf8'}).stdout;
+  assert.ok(!/npx connect-ai/.test(h) && /npx github:wonseokjung\/connect-ai-slides-web ppt/.test(h));
+});
+
 await test('the command line answers in sentences', () => {
   const run = (...a) => spawnSync(process.execPath, [path.join(KIT, 'bin', 'cli.mjs'), ...a], {encoding: 'utf8'});
   assert.equal(run('--version').stdout.trim(), JSON.parse(fs.readFileSync(path.join(KIT, 'package.json'), 'utf8')).version);

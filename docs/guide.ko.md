@@ -1,6 +1,6 @@
 <p align="center">
   <b>CONNECT AI LAB 이 만든 오픈소스</b><br>
-  <a href="https://www.youtube.com/@CONNECT-AI-LAB">유튜브 CONNECT AI LAB</a> · <a href="https://www.aicitybuilders.com">강의: aicitybuilders.com</a> · <a href="README.md">English</a>
+  <a href="https://www.youtube.com/@CONNECT-AI-LAB">유튜브 CONNECT AI LAB</a> · <a href="https://www.aicitybuilders.com">강의: aicitybuilders.com</a> · <a href="guide.md">English</a>
 </p>
 
 # connect-ai-slides-web
@@ -49,12 +49,12 @@ Node.js 18 이상과 Chrome(또는 Edge, Chromium)이 필요합니다. 파이썬
 git clone https://github.com/wonseokjung/connect-ai-slides-web.git
 cd connect-ai-slides-web
 npm install
-npx connect-ai-slides-web demo        # 견본: 덱 + 웹사이트 + 보고서 (./connect-ai-slides-web-demo)
-npx connect-ai-slides-web catalog     # 부를 수 있는 블록 전부
-npx connect-ai-slides-web doctor      # 이 컴퓨터가 준비됐는지
+npx github:wonseokjung/connect-ai-slides-web demo        # 견본: 덱 + 웹사이트 + 보고서 (./connect-ai-slides-web-demo)
+npx github:wonseokjung/connect-ai-slides-web catalog     # 부를 수 있는 블록 전부
+npx github:wonseokjung/connect-ai-slides-web doctor      # 이 컴퓨터가 준비됐는지
 ```
 
-코딩 에이전트(Claude Code, Codex, Antigravity, Cursor)와 함께: `npx connect-ai-slides-web install-skill` 을 한 번 하고, 말로 부탁합니다. 프롬프트는 영어가 가장 잘 통합니다.
+코딩 에이전트(Claude Code, Codex, Antigravity, Cursor)와 함께: `npx github:wonseokjung/connect-ai-slides-web install-skill` 을 한 번 하고, 말로 부탁합니다. 프롬프트는 영어가 가장 잘 통합니다.
 
 ```text
 Use connect-ai-slides-web to make a deck and a one-page website about: <my topic>.
@@ -81,7 +81,7 @@ Then show me the three sheets (deck, web, phone).
 }
 ```
 
-`npx connect-ai-slides-web build <project>` 는 정적 폴더 두 개를 씁니다. 서버도 CDN 도 없이 더블클릭으로 열립니다.
+`npx github:wonseokjung/connect-ai-slides-web build <project>` 는 정적 폴더 두 개를 씁니다. 서버도 CDN 도 없이 더블클릭으로 열립니다.
 
 - `out/deck/index.html`: 장면 하나 = 슬라이드 하나. 들어오면 재생되고, 단계가 있는 블록은 클릭을 기다립니다. `"notes"` 는 발표자 노트입니다.
 - `out/site/index.html`: 장면 하나 = 화면 한 칸. 스크롤해 들어오면 한 번 재생되거나, 고정된 채 스크롤을 따라 움직입니다(`"site": {"mode": "scrub", "len": 2}`). 폰에서는 같은 블록이 세로 배치로 바뀝니다.
@@ -109,7 +109,7 @@ Then show me the three sheets (deck, web, phone).
 
 ## 카탈로그: 블록 89개, 출처 10가지
 
-`npx connect-ai-slides-web catalog` 가 props 와 함께 보여 줍니다. 이름 뒤의 낱말은 쓰임새입니다. **굵은** 이름은 그림이 주인공인 블록입니다(영상, 사진, 기기, 차트, 도식이 화면을 채움). 나머지는 글자가 주인공입니다. 89개 중 47개가 그림이 주인공이고, 글자만 있는 화면이 3장 연속이면 검사가 권합니다.
+`npx github:wonseokjung/connect-ai-slides-web catalog` 가 props 와 함께 보여 줍니다. 이름 뒤의 낱말은 쓰임새입니다. **굵은** 이름은 그림이 주인공인 블록입니다(영상, 사진, 기기, 차트, 도식이 화면을 채움). 나머지는 글자가 주인공입니다. 89개 중 47개가 그림이 주인공이고, 글자만 있는 화면이 3장 연속이면 검사가 권합니다.
 
 | 출처 | 블록 |
 |---|---|
@@ -136,7 +136,7 @@ Then show me the three sheets (deck, web, phone).
 
 ## 검사는 실제 화면을 잽니다
 
-`npx connect-ai-slides-web check <project>` 는 덱을 1920x1080 으로, 웹사이트를 1440x900 과 폰 390x844 로 실제 브라우저에서 열고, `out/report.md` 에 문장으로 적습니다. 무엇이, 어디서, 어떻게 고치면 되는지.
+`npx github:wonseokjung/connect-ai-slides-web check <project>` 는 덱을 1920x1080 으로, 웹사이트를 1440x900 과 폰 390x844 로 실제 브라우저에서 열고, `out/report.md` 에 문장으로 적습니다. 무엇이, 어디서, 어떻게 고치면 되는지.
 
 | | 오류 (ERROR) | 권장 (ADVICE) |
 |---|---|---|

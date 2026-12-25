@@ -1,6 +1,6 @@
 <p align="center">
   <b>Open source by CONNECT AI LAB</b><br>
-  <a href="https://www.youtube.com/@CONNECT-AI-LAB">YouTube CONNECT AI LAB</a> · <a href="https://www.aicitybuilders.com">Courses: aicitybuilders.com</a> · <a href="README.ko.md">한국어</a>
+  <a href="https://www.youtube.com/@CONNECT-AI-LAB">YouTube CONNECT AI LAB</a> · <a href="https://www.aicitybuilders.com">Courses: aicitybuilders.com</a> · <a href="guide.ko.md">한국어</a>
 </p>
 
 # connect-ai-slides-web
@@ -49,12 +49,12 @@ You need Node.js 18 or newer and Chrome (or Edge / Chromium). No Python. ffmpeg 
 git clone https://github.com/wonseokjung/connect-ai-slides-web.git
 cd connect-ai-slides-web
 npm install
-npx connect-ai-slides-web demo        # the sample: deck + website + report, in ./connect-ai-slides-web-demo
-npx connect-ai-slides-web catalog     # every block you can call
-npx connect-ai-slides-web doctor      # is this computer ready?
+npx github:wonseokjung/connect-ai-slides-web demo        # the sample: deck + website + report, in ./connect-ai-slides-web-demo
+npx github:wonseokjung/connect-ai-slides-web catalog     # every block you can call
+npx github:wonseokjung/connect-ai-slides-web doctor      # is this computer ready?
 ```
 
-With a coding agent (Claude Code, Codex, Antigravity, Cursor): `npx connect-ai-slides-web install-skill`, then ask in your own words:
+With a coding agent (Claude Code, Codex, Antigravity, Cursor): `npx github:wonseokjung/connect-ai-slides-web install-skill`, then ask in your own words:
 
 ```text
 Use connect-ai-slides-web to make a deck and a one-page website about: <my topic>.
@@ -81,7 +81,7 @@ A project is a folder with `story.json` and `media/`. One scene is one line: a `
 }
 ```
 
-`npx connect-ai-slides-web build <project>` writes two static folders. No server, no CDN, they open by double click:
+`npx github:wonseokjung/connect-ai-slides-web build <project>` writes two static folders. No server, no CDN, they open by double click:
 
 - `out/deck/index.html`: one scene = one slide. It plays when you arrive, blocks with steps wait for your click, `"notes"` are the speaker notes.
 - `out/site/index.html`: one scene = one screen. It plays once when you scroll to it, or it stays pinned and follows the scroll (`"site": {"mode": "scrub", "len": 2}`). On a phone the same block switches to its tall layout.
@@ -109,7 +109,7 @@ A project is a folder with `story.json` and `media/`. One scene is one line: a `
 
 ## The catalog: 89 blocks, 10 sources
 
-`npx connect-ai-slides-web catalog` prints them with their props. The word after each name is what it is for. A **bold** name is led by a picture (a video, a photo, a device, a chart or a diagram fills the screen); the others are led by type. 47 of the 89 are led by a picture, and the check advises when three text-only screens come in a row.
+`npx github:wonseokjung/connect-ai-slides-web catalog` prints them with their props. The word after each name is what it is for. A **bold** name is led by a picture (a video, a photo, a device, a chart or a diagram fills the screen); the others are led by type. 47 of the 89 are led by a picture, and the check advises when three text-only screens come in a row.
 
 | Source | Blocks |
 |---|---|
@@ -136,7 +136,7 @@ A project is a folder with `story.json` and `media/`. One scene is one line: a `
 
 ## The check measures the real screen
 
-`npx connect-ai-slides-web check <project>` opens the deck at 1920x1080, the website at 1440x900 and on a 390x844 phone in a real browser, and writes `out/report.md` in sentences: what, where, how to fix it.
+`npx github:wonseokjung/connect-ai-slides-web check <project>` opens the deck at 1920x1080, the website at 1440x900 and on a 390x844 phone in a real browser, and writes `out/report.md` in sentences: what, where, how to fix it.
 
 | | ERROR | ADVICE |
 |---|---|---|

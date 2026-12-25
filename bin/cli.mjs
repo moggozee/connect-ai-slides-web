@@ -27,49 +27,48 @@ const rel = (p) => { const r = path.relative(process.cwd(), p); return r && !r.s
 const VERSION = readJson(path.join(KIT, 'package.json')).version;
 
 const HELP = `${NAME} ${VERSION}
-Not on npm yet: type ${RUN} where it says npx ${NAME}.
 One story, a deck and a website. Motion from GSAP, Motion, anime.js, Lottie, CSS, HyperFrames and Remotion, checked on the real screen.
 
-  npx ${NAME} ppt [talk.md] [--look connect|night|white|ivory|paper] [--google] [--open] [--pro] [--classic]
+  ${RUN} ppt [talk.md] [--look connect|night|white|ivory|paper] [--google] [--open] [--pro] [--classic]
                                             a markdown or text file -> a PowerPoint file (no file: a sample)
                                             tables become charts, $$ formulas, plot:, A -> B flows, pictures get layouts
-  npx ${NAME} ppt old-talk.pptx            an old PowerPoint -> its words, pictures and notes -> a new motion deck
-  npx ${NAME} import old-talk.pptx [--out talk.md] [--no-pictures] [--hidden] [--labels]
+  ${RUN} ppt old-talk.pptx            an old PowerPoint -> its words, pictures and notes -> a new motion deck
+  ${RUN} import old-talk.pptx [--out talk.md] [--no-pictures] [--hidden] [--labels]
                                             only the first half: old-talk.md + old-talk-media/ to read and tidy
-  npx ${NAME} demo [folder] [--open]        the sample, start to finish (deck + website + report)
-  npx ${NAME} new <folder>                  a three-scene starter story
-  npx ${NAME} catalog [--use x] [--source x] [--json]
+  ${RUN} demo [folder] [--open]        the sample, start to finish (deck + website + report)
+  ${RUN} new <folder>                  a three-scene starter story
+  ${RUN} catalog [--use x] [--source x] [--json]
                                             every block you can call
-  npx ${NAME} build <project> [--deck|--site]
+  ${RUN} build <project> [--deck|--site]
                                             story.json -> out/deck/index.html and out/site/index.html
-  npx ${NAME} check <project> [--deck] [--site] [--phone]
+  ${RUN} check <project> [--deck] [--site] [--phone]
                                             measure the real screen, write out/report.md
-  npx ${NAME} serve <project> [--port 4173] look at it in a browser, or on your phone (same Wi-Fi)
-  npx ${NAME} record <project> [--deck] [--site] [--phone] [--sheet] [--fps 30] [--jobs 2]
+  ${RUN} serve <project> [--port 4173] look at it in a browser, or on your phone (same Wi-Fi)
+  ${RUN} record <project> [--deck] [--site] [--phone] [--sheet] [--fps 30] [--jobs 2]
                                             out/deck.mp4, out/site.mp4, out/phone.mp4
                                             (--sheet-only: just out/sheet_*.jpg, one still per scene)
-  npx ${NAME} export <project> [--pptx] [--pdf] [--google] [--click] [--no-video] [--still-words] [--pptx-pictures]
+  ${RUN} export <project> [--pptx] [--pdf] [--google] [--click] [--no-video] [--still-words] [--pptx-pictures]
                                             out/deck.pptx: words you can edit, the motion as clips, notes
                                             (--google: also out/deck_google.pptx for Google Slides)
-  npx ${NAME} inspect <file.pptx>           what is inside: text boxes, clips, notes
-  npx ${NAME} gallery [--out dir] [--clips] [--only kind,kind] [--map file.json] [--blocks dir]
+  ${RUN} inspect <file.pptx>           what is inside: text boxes, clips, notes
+  ${RUN} gallery [--out dir] [--clips] [--only kind,kind] [--map file.json] [--blocks dir]
                                             every catalog block from its example (--blocks: your own too)
-  npx ${NAME} install-skill [--claude|--codex|--antigravity|--cursor] [--dir folder] [--no-runtime]
+  ${RUN} install-skill [--claude|--codex|--antigravity|--cursor] [--dir folder] [--no-runtime]
                                             teach your AI agent this kit (Claude Code, Codex, Antigravity, Cursor)
-  npx ${NAME} remove-skill                  take it out again
-  npx ${NAME} doctor                        is this computer ready?
+  ${RUN} remove-skill                  take it out again
+  ${RUN} doctor                        is this computer ready?
 
 Motion beyond video (recipes: cards, carousels, banners, signs, dashboards, UI motion, landing pages, photos, characters, games)
-  npx ${NAME} recipes [--lane x] [--json]                every recipe: what it makes, its size, what to say
-  npx ${NAME} make <recipe> <folder> [--look dark|white] a recipe -> your folder (index.html + data.js to change)
-  npx ${NAME} shot <folder> [--gif] [--phone] [--fps 30] record it: out/*.mp4, out/*.png, out/sheet.jpg (--gif: email banner)
-  npx ${NAME} shot <folder> --at 0.5,2,4 [--phone]       quick look: png stills at those seconds only (no video)
-  npx ${NAME} check <folder>                             measure it on the real screen (works for recipes and stories)
-  npx ${NAME} one [folder] [--render] [--only reel,web]    one content.js (words, photos, character, quiz) -> a 9:16 video,
+  ${RUN} recipes [--lane x] [--json]                every recipe: what it makes, its size, what to say
+  ${RUN} make <recipe> <folder> [--look dark|white] a recipe -> your folder (index.html + data.js to change)
+  ${RUN} shot <folder> [--gif] [--phone] [--fps 30] record it: out/*.mp4, out/*.png, out/sheet.jpg (--gif: email banner)
+  ${RUN} shot <folder> --at 0.5,2,4 [--phone]       quick look: png stills at those seconds only (no video)
+  ${RUN} check <folder>                             measure it on the real screen (works for recipes and stories)
+  ${RUN} one [folder] [--render] [--only reel,web]    one content.js (words, photos, character, quiz) -> a 9:16 video,
                                             a character video, a landing page, deck.md -> PowerPoint, a quiz game
-  npx ${NAME} pack <folder> [file.html]                  a recipe folder -> ONE html file (code + photos inside; send it, open it on a phone)
-  npx ${NAME} find "<what you want>" [--lane x] [--json] the closest recipes + community works (X, Threads, GitHub), with credit
-  npx ${NAME} library [--lane x] [--json]                the community library: who made it, licence, reuse or idea only
+  ${RUN} pack <folder> [file.html]                  a recipe folder -> ONE html file (code + photos inside; send it, open it on a phone)
+  ${RUN} find "<what you want>" [--lane x] [--json] the closest recipes + community works (X, Threads, GitHub), with credit
+  ${RUN} library [--lane x] [--json]                the community library: who made it, licence, reuse or idea only
 
 A project is a folder with story.json (and media/). Docs: README.md, docs/BLOCKS.md (write your own block).`;
 

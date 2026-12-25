@@ -3,7 +3,7 @@
 // The page is one static file plus docs/clips, docs/stills and docs/demo. No CDN. MIT, CONNECT AI LAB.
 import fs from 'node:fs';
 import path from 'node:path';
-import {KIT, NAME, readJson, findFfmpeg} from '../lib/tools.mjs';
+import {KIT, NAME, RUN, readJson, findFfmpeg} from '../lib/tools.mjs';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {eyesAvailable, measureEyes, eyeVerdict} from '../lib/eyes.mjs';
@@ -233,7 +233,7 @@ footer a:hover { color: var(--gold2); }
   <div class="kicker">Open source by CONNECT AI LAB</div>
   <h1 aria-label="One story. A deck and a website.">${'One story. A deck and a'.split(' ').map((w, i) => `<span class="w" style="animation-delay:${(0.1 + i * 0.07).toFixed(2)}s">${w}</span>`).join(' ')} <span class="w" style="animation-delay:.6s"><em>website.</em></span></h1>
   <div class="cmd">
-    <div class="code"><span class="p">$</span><code id="npx">npx ${NAME} demo</code><button class="copy" data-copy="#npx">Copy</button></div>
+    <div class="code"><span class="p">$</span><code id="npx">${RUN} demo</code><button class="copy" data-copy="#npx">Copy</button></div>
     <a class="btn" href="#demo">See the demo</a>
   </div>
   ${demo.montage ? `<div class="shot montage"><video src="${demo.montage}" poster="${demo['montage:poster'] || ''}" muted loop playsinline autoplay preload="metadata" aria-label="The same story as a deck in English and a website on a phone in Korean"></video></div>` : ''}
@@ -319,8 +319,8 @@ eye check: 16 pictures of people measured (poster, first frame, finished screen)
       <div><h3>Try the sample</h3><div class="pre-wrap"><pre class="block" id="c1">git clone ${REPO}.git
 cd ${NAME}
 npm install
-npx ${NAME} demo</pre><button class="copy ghost" data-copy="#c1">Copy</button></div><p class="text" style="font-size:14.5px;margin-top:8px">Node.js 18 or newer and Chrome (or Edge). The sample builds a deck and a website, checks them and prints where they are.</p></div>
-      <div><h3>Teach your agent</h3><div class="pre-wrap"><pre class="block" id="c2">npx ${NAME} install-skill</pre><button class="copy ghost" data-copy="#c2">Copy</button></div><p class="text" style="font-size:14.5px;margin-top:8px">Claude Code, Codex and other coding agents then know the catalog, the rules and the order: outline, story, build, check, look.</p></div>
+${RUN} demo</pre><button class="copy ghost" data-copy="#c1">Copy</button></div><p class="text" style="font-size:14.5px;margin-top:8px">Node.js 18 or newer and Chrome (or Edge). The sample builds a deck and a website, checks them and prints where they are.</p></div>
+      <div><h3>Teach your agent</h3><div class="pre-wrap"><pre class="block" id="c2">${RUN} install-skill</pre><button class="copy ghost" data-copy="#c2">Copy</button></div><p class="text" style="font-size:14.5px;margin-top:8px">Claude Code, Codex and other coding agents then know the catalog, the rules and the order: outline, story, build, check, look.</p></div>
       <div><h3>Ask in your own words</h3><div class="pre-wrap"><pre class="block" id="c3">${esc(PROMPT)}</pre><button class="copy ghost" data-copy="#c3">Copy</button></div></div>
     </div>
   </div>
