@@ -24,6 +24,8 @@ const has = (n) => { const i = argv.indexOf(n); if (i < 0) return false; argv.sp
 const val = (n, d = null) => { const i = argv.indexOf(n); if (i < 0) return d; const v = argv[i + 1]; argv.splice(i, 2); return v == null || v.startsWith('--') ? d : v; };
 const say = (...a) => console.log(...a);
 const rel = (p) => { const r = path.relative(process.cwd(), p); return r && !r.startsWith('..') && r.length < p.length ? r : p; };
+// a file or folder name inside a command we print: quoted when it has a space, so the command works as it is copied
+const arg = (f) => (/^[\p{L}\p{M}\p{N}_@%+=:,./-]+$/u.test(f) ? f : process.platform === 'win32' ? `"${f}"` : `'${f.replace(/'/g, `'\\''`)}'`);
 const VERSION = readJson(path.join(KIT, 'package.json')).version;
 
 const HELP = `${NAME} ${VERSION}
@@ -77,7 +79,7 @@ function projectArg(what) {
   if (!p) throw new Error(`Give the project folder: ${RUN} ${what} <project>   (a folder with story.json; make one with \`${RUN} new my-talk\`)`);
   argv.splice(argv.indexOf(p), 1);
   const abs = path.resolve(p);
-  if (!fs.existsSync(abs)) throw new Error(`There is no folder or file at ${p}. Make a project with \`${RUN} new ${p}\`.`);
+  if (!fs.existsSync(abs)) throw new Error(`There is no folder or file at ${p}. Make a project with \`${RUN} new ${arg(p)}\`.`);
   return abs;
 }
 const framesArg = (dflt) => { const f = []; if (has('--deck')) f.push('deck'); if (has('--site') || has('--web')) f.push('site'); if (has('--phone')) f.push('phone'); return f.length ? f : dflt; };
@@ -85,7 +87,7 @@ const framesArg = (dflt) => { const f = []; if (has('--deck')) f.push('deck'); i
 async function importToMd(file, {out = null, pictures = true, hidden = false, force = false, labels = false} = {}) {
   const {importPptx, printImport} = await import('../lib/import-pptx.mjs');
   const md = path.resolve(out || file.replace(/\.pptx$/i, '.md'));
-  if (fs.existsSync(md) && !force) throw new Error(`${rel(md)} is already here. If you changed it, run: ${RUN} ppt ${rel(md)}  (or import again with --out other.md, or --force to write over it)`);
+  if (fs.existsSync(md) && !force) throw new Error(`${rel(md)} is already here. If you changed it, run: ${RUN} ppt ${arg(rel(md))}  (or import again with --out other.md, or --force to write over it)`);
   const mediaName = path.basename(md).replace(/\.[^.]+$/, '') + '-media';
   const mediaDir = path.join(path.dirname(md), mediaName);
   const R = await importPptx(file, {mediaDir: pictures ? mediaDir : null, mediaRel: mediaName, pictures, hidden, labels});
@@ -166,7 +168,7 @@ async function main() {
     fs.mkdirSync(path.join(dir, 'media'), {recursive: true});
     fs.writeFileSync(path.join(dir, 'story.json'), JSON.stringify(STARTER(path.basename(dir)), null, 2) + '\n');
     say(`Made ${rel(path.join(dir, 'story.json'))} (3 scenes) and ${rel(path.join(dir, 'media'))}/ for your pictures and videos.`);
-    say(`Next:\n  ${RUN} catalog              pick blocks\n  ${RUN} build ${p}\n  ${RUN} check ${p}`);
+    say(`Next:\n  ${RUN} catalog              pick blocks\n  ${RUN} build ${arg(p)}\n  ${RUN} check ${arg(p)}`);
     return;
   }
 
@@ -214,7 +216,7 @@ async function main() {
     say(`Made ${rel(dir)}/ from ${r.id} (${r.title}, ${(r.size || []).join('x')}).`);
     say(`  ${rel(path.join(dir, 'data.js'))}   change the words and numbers here (only real ones)`);
     say(`  ${rel(path.join(dir, 'index.html'))}  double click to watch it`);
-    say(`Next: ${RUN} shot ${rel(dir)}${(r.outputs || []).includes('gif') ? ' --gif' : ''}   then   ${RUN} check ${rel(dir)}`);
+    say(`Next: ${RUN} shot ${arg(rel(dir))}${(r.outputs || []).includes('gif') ? ' --gif' : ''}   then   ${RUN} check ${arg(rel(dir))}`);
     return;
   }
   if (cmd === 'one') {
@@ -226,8 +228,8 @@ async function main() {
     say(`From ${rel(path.join(r.dir, 'content.js'))} (${r.content.product || r.content.brand}):`);
     for (const m of r.made) say(`  ${rel(path.join(r.dir, m.dir)).padEnd(30)} ${m.what}${m.recipe ? '  (' + m.recipe + ')' : ''}`);
     if (!has('--render')) {
-      say(`Next: ${RUN} one ${rel(r.dir)} --render   (records the videos and the game, makes deck.pptx and game.html)`);
-      say(`Or one by one: ${RUN} shot ${rel(path.join(r.dir, 'reel'))}  |  ${RUN} ppt ${rel(path.join(r.dir, 'deck.md'))}  |  ${RUN} pack ${rel(path.join(r.dir, 'game'))}`);
+      say(`Next: ${RUN} one ${arg(rel(r.dir))} --render   (records the videos and the game, makes deck.pptx and game.html)`);
+      say(`Or one by one: ${RUN} shot ${arg(rel(path.join(r.dir, 'reel')))}  |  ${RUN} ppt ${arg(rel(path.join(r.dir, 'deck.md')))}  |  ${RUN} pack ${arg(rel(path.join(r.dir, 'game')))}`);
       return;
     }
     const {spawnSync} = await import('node:child_process');
@@ -308,7 +310,7 @@ async function main() {
     const {build} = await import('../lib/build.mjs');
     const b = await build(dir, only ? {stages: [...new Set(only.map((f) => (f === 'deck' ? 'deck' : 'site')))]} : {});
     say('Built:'); printBuilt(b);
-    say(`Next: ${RUN} check ${rel(dir)}`);
+    say(`Next: ${RUN} check ${arg(rel(dir))}`);
     return;
   }
 
@@ -403,7 +405,7 @@ async function main() {
     if (r.pdf) say(`  pdf     ${rel(r.pdf)}`);
     say(`  deck    ${rel(b.deck.index)}   (the same deck in a browser, with every motion)`);
     for (const n of r.notes) say('  ' + n);
-    say(`Change a slide: edit ${rel(src)} and run this again, or edit ${rel(storyFile)} and run ${RUN} export ${rel(dir)} --pptx`);
+    say(`Change a slide: edit ${rel(src)} and run this again, or edit ${rel(storyFile)} and run ${RUN} export ${arg(rel(dir))} --pptx`);
     if (open) openFile(r.pptx);
     return;
   }
@@ -464,7 +466,7 @@ async function main() {
       res.writeHead(200, {'content-type': type, 'content-length': size, 'accept-ranges': 'bytes', 'cache-control': 'no-store'});
       fs.createReadStream(file).pipe(res);
     });
-    server.on('error', (e) => { console.error(e.code === 'EADDRINUSE' ? `\n  Port ${port} is taken. Try: ${RUN} serve ${rel(dir)} --port ${port + 1}\n` : '\n  ' + e.message + '\n'); process.exit(1); });
+    server.on('error', (e) => { console.error(e.code === 'EADDRINUSE' ? `\n  Port ${port} is taken. Try: ${RUN} serve ${arg(rel(dir))} --port ${port + 1}\n` : '\n  ' + e.message + '\n'); process.exit(1); });
     server.listen(port, '0.0.0.0', () => {
       say(`Serving ${rel(root)}  (Ctrl+C to stop)`);
       say(`  this computer   http://localhost:${port}/deck/   http://localhost:${port}/site/`);

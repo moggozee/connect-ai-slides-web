@@ -558,6 +558,21 @@ await test('a picture you changed in the deck folder is never lost: ppt, run aga
   assert.equal(fs.readFileSync(path.join(media, 'photo.before-1.svg'), 'utf8'), svg('#222'), 'your picture is still there'); assert.ok(said.includes('photo.before-1.svg'), said);
   assert.equal(fs.readFileSync(path.join(media, 'photo.svg'), 'utf8'), svg('#111')); ppt(); assert.equal(fs.readdirSync(media).length, 2);
 });
+// type a command the kit printed into a shell, with this copy of the kit in place of npx
+const CLI = path.join(KIT, 'bin', 'cli.mjs');
+const kit = (cwd, ...a) => { const r = spawnSync(process.execPath, [CLI, ...a], {cwd, encoding: 'utf8'}); return r.stdout + r.stderr; };
+const typed = (cwd, out, word, end = '') => {
+  const c = out.split('\n').map((l) => l.match(new RegExp(`npx --allow-git=root github:\\S+ (${word} .*?${end})(  |$)`))).find(Boolean); assert.ok(c, `no ${word} command in: ${out}`);
+  const r = spawnSync('/bin/sh', ['-c', `"$NODE" "$CLI" ${c[1]}`], {cwd, encoding: 'utf8', env: {...process.env, NODE: process.execPath, CLI}}); return r.stdout + r.stderr;
+};
+await test('a file or folder name with a space: the command we print works as it is copied', () => {
+  if (process.platform === 'win32') return;
+  const w = tmp('space');
+  const out = typed(w, kit(w, 'new', "Kim's talk"), 'build'); assert.ok(/^Built:/m.test(out), out);
+  fs.writeFileSync(path.join(w, 'my talk.md'), '# My talk\n## One\nFirst words here.\n'); fs.writeFileSync(path.join(w, 'my talk.pptx'), 'x');
+  const again = typed(w, kit(w, 'import', 'my talk.pptx'), 'ppt'); assert.ok(/slides from my talk\.md/.test(again), again);
+  assert.ok(/ new plain-name`/.test(kit(w, 'build', 'plain-name')), 'a plain name stays plain');
+});
 
 console.log('B. in Chrome');
 const chrome = findChrome();
@@ -574,6 +589,12 @@ else {
       const d = path.join(tmp('new'), 'starter'); spawnSync(process.execPath, [path.join(KIT, 'bin', 'cli.mjs'), 'new', d]);
       const r2 = await check(d, {browser}); assert.equal(r2.errors.length, 0, r2.errors.map((e) => e.msg).join('\n'));
       return `PASS, ${r.advice.length} advice, ${r.scenes.length} scenes`;
+    });
+
+    await test('ppt with a file name with a space: the export command it ends with works as it is copied', () => {
+      if (process.platform === 'win32') return;
+      const w = tmp('space-ppt'); fs.writeFileSync(path.join(w, 'my talk.md'), '# My talk\n## One\nFirst words here.\n');
+      const out = typed(w, kit(w, 'ppt', 'my talk.md', '--no-video', '--quiet'), 'export', '--pptx'); assert.ok(/pptx .*deck\.pptx/.test(out), out);
     });
 
     await test('stories that are wrong on purpose are caught, each with a sentence that says how to fix it', async () => {
