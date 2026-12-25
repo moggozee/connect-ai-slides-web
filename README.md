@@ -15,6 +15,8 @@
 npx github:wonseokjung/connect-ai-slides-web install
 ```
 
+This line downloads from GitHub, so it needs [Git](https://git-scm.com). If npm 12 answers `EALLOWGIT`, allow this one download: `npx --allow-git=root github:wonseokjung/connect-ai-slides-web install`.
+
 Paste that line into your agent's chat (Claude Code, Codex, Antigravity, Cursor) and ask it to install it. Then open a new chat and say: "Make a deck about my shop." Got an old PPT? Say: "Remake this PPT so it moves."
 
 You need [Node.js](https://nodejs.org) 18.18 or newer, Chrome and a coding agent. With ffmpeg, the motion goes into PowerPoint as video clips. Use the agent you already have; this tool itself needs no paid API key.

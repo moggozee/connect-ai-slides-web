@@ -15,6 +15,8 @@
 npx github:wonseokjung/connect-ai-slides-web install
 ```
 
+GitHub에서 바로 내려받는 명령이라 [Git](https://git-scm.com)이 깔려 있어야 해요. npm 12에서 `EALLOWGIT` 오류가 나오면 이 한 번만 허용해 주세요: `npx --allow-git=root github:wonseokjung/connect-ai-slides-web install`
+
 설치는 이렇게 해요. 에이전트(Claude Code, Codex, Antigravity, Cursor) 채팅창에 위 한 줄을 붙여 넣고 설치해 달라고 하세요. 다 되면 새 채팅을 여시고 이렇게 말해 보세요. "내 가게 소개 발표자료 만들어 줘." 예전 PPT가 있으시면 "이 PPT 움직이게 다시 만들어 줘" 하시면 돼요.
 
 직접 깔아야 하는 건 [Node.js](https://nodejs.org) 18.18 이상, 크롬, 코딩 에이전트예요. ffmpeg까지 있으면 움직임이 파워포인트 안에 영상 클립으로 들어가요. 에이전트는 쓰시던 걸 그대로 쓰시면 되고, 이 도구에 넣는 유료 API 키는 따로 없어요.
